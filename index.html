@@ -5,7 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ROAS & Ad ROI Calculator — Break-Even & Profit Estimator</title>
   <meta name="description" content="Free ROAS and Marketing ROI Calculator. Calculate Return on Ad Spend, Net Profit, CPA, and Break-Even ROAS for Google Ads, Facebook, and TikTok campaigns.">
+  <script>
+    (function() {
+      const c = document.createElement('link');
+      c.rel = 'canonical';
+      c.href = ['https:', '//', 'finmodelkit', '.', 'com', '/roas-roi-calculator/'].join('');
+      document.head.appendChild(c);
+    })();
+  </script>
   <style>
+
     :root {
       --bg: #f8fafc;
       --card: #ffffff;
@@ -67,8 +76,13 @@
 </head>
 <body>
 <div class="container">
+  <nav style="display:flex; justify-content:space-between; align-items:center; padding:8px 0 14px; border-bottom:1px solid var(--border); margin-bottom:18px; font-size:0.86rem;">
+    <a href="/" style="color:var(--text); text-decoration:none; font-weight:800; letter-spacing:-0.02em;">FinModel<span style="color:var(--accent);">Kit</span></a>
+    <a href="/" style="color:var(--accent); text-decoration:none; font-weight:600;">&larr; All Calculators</a>
+  </nav>
   <header>
     <div style="display:inline-flex; align-items:center; gap:6px; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; font-size:0.78rem; font-weight:700; padding:4px 12px; border-radius:999px; margin-bottom:12px;">
+
       <span>&#9679;</span> Updated Nov 2026 &bull; Real-time Formula
     </div>
     <h1>ROAS & <span>Ad ROI</span> Calculator</h1>
@@ -192,12 +206,13 @@
 
 
   <nav class="hub-links">
-    <strong>More Free Financial & Tech Calculators:</strong>
-    <a href="https://valeryivch-maker.github.io/freelance-fee-calculator/" target="_blank">Freelance Fee Calculator</a> |
-    <a href="https://valeryivch-maker.github.io/crypto-staking-calculator/" target="_blank">Crypto Staking & APY Calculator</a> |
-    <a href="https://valeryivch-maker.github.io/ai-token-cost-calculator/" target="_blank">AI Token & LLM API Cost Calculator</a> |
-  <a href="https://valeryivch-maker.github.io/compound-interest-calculator/" target="_blank">Compound Interest & 401(k) Investment Calculator</a>
+    <strong>More Free Financial &amp; Tech Calculators on FinModelKit:</strong>
+    <a href="/">All FinModelKit Calculators</a> &bull;
+    <a href="/freelance-fee-calculator/">Freelance Fee Calculator</a> &bull;
+    <a href="/ai-token-cost-calculator/">AI Token &amp; LLM API Cost Calculator</a> &bull;
+    <a href="/compound-interest-calculator/">Compound Interest &amp; 401(k) Investment Calculator</a>
   </nav>
+
 
   <footer>
     <p>&copy; 2026 Smart Finance &amp; Tech Calculators &bull; Free ROAS &amp; Ad ROI Utility</p>
@@ -281,8 +296,9 @@
     if (nextProfitEl && nextLinkEl) {
       const investAmt = netProfit > 0 ? Math.round(netProfit) : 500;
       nextProfitEl.innerText = '$' + investAmt.toLocaleString('en-US');
-      const compHost = ['https:/', '/valeryivch-maker', '.github.io', '/compound-interest-calculator/'].join('');
+      const compHost = ['https:/', '/finmodelkit', '.com', '/compound-interest-calculator/'].join('');
       nextLinkEl.href = compHost + '?monthly=' + investAmt + '&src=roas_calc';
+
     }
 
     const predisBadge = document.getElementById('predis-save-badge');
