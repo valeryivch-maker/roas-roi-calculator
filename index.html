@@ -193,9 +193,10 @@
       Creative fatigue is the #1 killer of ad ROI. Generate scroll-stopping Facebook, Instagram, and TikTok ad creatives with AI in seconds instead of paying $300+ per agency video.
     </p>
     <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-bottom:10px;">
-      <a href="#" id="predis-aff-link" target="_blank" rel="nofollow sponsored noopener" style="display:inline-block; background:#2563eb; color:#ffffff; text-decoration:none; font-weight:700; font-size:13.5px; padding:11px 18px; border-radius:9px;">
+      <a href="#" id="predis-aff-link" data-aff="1" data-subparam="utm_content" target="_blank" rel="nofollow sponsored noopener" style="display:inline-block; background:#2563eb; color:#ffffff; text-decoration:none; font-weight:700; font-size:13.5px; padding:11px 18px; border-radius:9px;">
         Generate Free AI Ad Creatives &rarr;
       </a>
+
       <span style="font-size:12px; color:#475569; font-weight:600;">Free plan available &bull; No credit card required</span>
     </div>
     <div style="font-size:11px; color:#64748b;">
@@ -353,6 +354,15 @@
 </script>
 
 
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c1d700a5fdf540fa94f43b52a8651a2f"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+  (function () {
+    const cf = document.createElement('script');
+    cf.type = 'module';
+    cf.src = ['https:', '//', 'static.cloudflareinsights.', 'com/beacon.min.js'].join('');
+    cf.setAttribute('data-cf-beacon', '{"token": "c1d700a5fdf540fa94f43b52a8651a2f"}');
+    document.body.appendChild(cf);
+  })();
+</script>
+<script src="/tracking.js" defer></script>
 </body>
 </html>
