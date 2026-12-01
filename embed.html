@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROAS &amp; Break-Even ROI Mini Calculator — FinModelKit</title>
+  <meta name="robots" content="noindex, follow">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 14px;
+    }
+    .widget {
+      max-width: 480px;
+      margin: 0 auto;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .hdr h1 { font-size: 15px; font-weight: 700; color: #fff; }
+    .badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #38bdf8;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    label {
+      display: block;
+      font-size: 11px;
+      color: #94a3b8;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    input {
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #fff;
+      padding: 8px 9px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    input:focus { outline: none; border-color: #38bdf8; }
+    .res {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .res-lbl { font-size: 11px; color: #94a3b8; }
+    .res-val { font-size: 22px; font-weight: 800; color: #10b981; }
+    .res-fee { font-size: 12px; color: #fbbf24; text-align: right; font-weight: 600; }
+    .cta {
+      display: block;
+      text-align: center;
+      background: #0284c7;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      transition: 0.15s;
+    }
+    .cta:hover { background: #0369a1; }
+  </style>
+</head>
+<body>
+  <div class="widget">
+    <div class="hdr">
+      <h1>ROAS &amp; True Ad Profit Calculator</h1>
+      <span class="badge">2026 E-COM</span>
+    </div>
+    <div class="grid">
+      <div>
+        <label for="rSpend">Ad Spend ($)</label>
+        <input type="number" id="rSpend" value="3000" min="1" step="100" oninput="calcRoasWidget()">
+      </div>
+      <div>
+        <label for="rRev">Revenue ($)</label>
+        <input type="number" id="rRev" value="15000" min="0" step="100" oninput="calcRoasWidget()">
+      </div>
+      <div>
+        <label for="rMargin">Margin (%)</label>
+        <input type="number" id="rMargin" value="50" min="1" max="100" step="1" oninput="calcRoasWidget()">
+      </div>
+    </div>
+    <div class="res">
+      <div>
+        <div class="res-lbl">ROAS &amp; Net Profit</div>
+        <div class="res-val" id="rMain">5.00x (+$4,500)</div>
+      </div>
+      <div class="res-fee">
+        <div class="res-lbl">Break-Even ROAS</div>
+        <div id="rBe">2.00x</div>
+      </div>
+    </div>
+    <a class="cta" id="rFullLink" href="#" target="_blank" rel="noopener">
+      Run Full CPA &amp; Break-Even Analysis →
+    </a>
+  </div>
+
+  <script>
+    const ROAS_CALC_URL = ['https:', '//', 'finmodelkit.', 'com', '/roas-roi-calculator/'].join('');
+
+    function calcRoasWidget() {
+      const spend = Math.max(0, parseFloat(document.getElementById('rSpend').value) || 0);
+      const rev = Math.max(0, parseFloat(document.getElementById('rRev').value) || 0);
+      const margin = Math.max(0.1, Math.min(100, parseFloat(document.getElementById('rMargin').value) || 50));
+
+      const roas = spend > 0 ? (rev / spend) : 0;
+      const net = rev * (margin / 100) - spend;
+      const beRoas = 100 / margin;
+
+      const mainEl = document.getElementById('rMain');
+      const sign = net >= 0 ? '+$' : '-$';
+      mainEl.textContent = roas.toFixed(2) + 'x (' + sign + Math.abs(Math.round(net)).toLocaleString('en-US') + ')';
+      mainEl.style.color = net >= 0 ? '#10b981' : '#f87171';
+
+      document.getElementById('rBe').textContent = beRoas.toFixed(2) + 'x';
+      document.getElementById('rFullLink').href = ROAS_CALC_URL + '?spend=' + Math.round(spend) + '&rev=' + Math.round(rev) + '&margin=' + margin + '&embed=roas_widget';
+    }
+    calcRoasWidget();
+  </script>
+</body>
+</html>
