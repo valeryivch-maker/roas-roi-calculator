@@ -206,8 +206,19 @@
 
 
 
+  <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:16px; padding:22px 24px; margin-bottom:22px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+      <strong style="color:#0f172a; font-size:1.02rem;">&#128187; Embed This Free Calculator on Your Website or Blog</strong>
+      <span style="background:#eff6ff; color:#1d4ed8; font-size:0.74rem; font-weight:700; padding:3px 9px; border-radius:999px;">Free HTML Widget</span>
+    </div>
+    <p style="font-size:0.88rem; color:#475569; margin-bottom:12px;">Running an e-commerce blog, media-buying newsletter, or DTC marketing guide? Copy and paste this lightweight snippet to give your readers an instant 2026 ROAS &amp; break-even calculator:</p>
+    <textarea id="embed-code-box" readonly rows="4" style="width:100%; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.78rem; background:#0f172a; color:#e2e8f0; border:1px solid #334155; border-radius:10px; padding:10px 12px; resize:none; margin-bottom:10px;"></textarea>
+    <button type="button" id="copy-embed-btn" onclick="copyEmbedCode()" style="background:#2563eb; color:#ffffff; border:none; border-radius:8px; padding:9px 15px; font-weight:700; font-size:0.85rem; cursor:pointer;">&#128203; Copy Embed Code</button>
+  </div>
+
   <nav class="hub-links">
     <strong>More Free Financial &amp; Tech Calculators on FinModelKit:</strong>
+
     <a href="/">All FinModelKit Calculators</a> &bull;
     <a href="/freelance-fee-calculator/">Freelance Fee Calculator</a> &bull;
     <a href="/ai-token-cost-calculator/">AI Token &amp; LLM API Cost Calculator</a> &bull;
@@ -343,6 +354,32 @@
     calculate();
   })();
 
+  (function initEmbedSnippet() {
+    const box = document.getElementById('embed-code-box');
+    if (!box) return;
+    const base = ['https:', '//', 'finmodelkit', '.', 'com', '/roas-roi-calculator/'].join('');
+    const snippet = '<iframe src="' + base + 'embed.html" width="100%" height="340" frameborder="0" style="border:0;max-width:480px;border-radius:12px;" loading="lazy" title="ROAS & Ad ROI Calculator"></iframe>\n' +
+      '<p style="font-size:12px;margin-top:6px;">Powered by <a href="' + base + '?embed=roas_widget" target="_blank" rel="noopener">FinModelKit ROAS &amp; Ad ROI Calculator</a></p>';
+    box.value = snippet;
+  })();
+
+  function copyEmbedCode() {
+    const box = document.getElementById('embed-code-box');
+    const btn = document.getElementById('copy-embed-btn');
+    if (!box) return;
+    box.select();
+    navigator.clipboard.writeText(box.value).then(() => {
+      if (btn) {
+        btn.innerHTML = '&#10003; Embed Code Copied!';
+        btn.style.background = '#16a34a';
+        setTimeout(() => {
+          btn.innerHTML = '&#128203; Copy Embed Code';
+          btn.style.background = '#2563eb';
+        }, 2000);
+      }
+    });
+  }
+
   function toggleLegal(type) {
     ['privacy', 'disclaimer'].forEach(k => {
       const el = document.getElementById('legal-' + k);
@@ -352,6 +389,7 @@
     });
   }
 </script>
+
 
 
 <script>
