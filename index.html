@@ -2,17 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <script>
+    if (location.hostname.endsWith('github.io')) {
+      location.replace('https://finmodelkit.com' + location.pathname + location.search + location.hash);
+    }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ROAS & Ad ROI Calculator — Break-Even & Profit Estimator</title>
   <meta name="description" content="Free ROAS and Marketing ROI Calculator. Calculate Return on Ad Spend, Net Profit, CPA, and Break-Even ROAS for Google Ads, Facebook, and TikTok campaigns.">
-  <script>
-    (function() {
-      const c = document.createElement('link');
-      c.rel = 'canonical';
-      c.href = ['https:', '//', 'finmodelkit', '.', 'com', '/roas-roi-calculator/'].join('');
-      document.head.appendChild(c);
-    })();
-  </script>
+  <link rel="canonical" href="https://finmodelkit.com/roas-roi-calculator/">
+
   <style>
 
     :root {
